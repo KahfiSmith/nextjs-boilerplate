@@ -12,7 +12,7 @@
  *
  * Run via: pnpm verify:audit
  *
- * Add new checks: see docs/auditing/automated-checks.md
+ * Security & audit reference: see docs/security.md
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, extname, join, relative, sep } from "node:path";
@@ -216,7 +216,7 @@ function recordWarning(file, msg) {
       if (/(SECRET|KEY|PASSWORD|TOKEN|PRIVATE)/.test(key) && key.startsWith("NEXT_PUBLIC_")) {
         recordError(
           f,
-          `process.env.${key} — NEXT_PUBLIC_ must NEVER hold secrets (per docs/security/secrets.md)`
+          `process.env.${key} — NEXT_PUBLIC_ must NEVER hold secrets (per docs/security.md)`
         );
         continue;
       }

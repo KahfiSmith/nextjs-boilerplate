@@ -1,44 +1,28 @@
-# Documentation Directory
+# Documentation
 
-These documents distinguish implemented behavior from planned work. Accepted
-architecture and conventions live in the current sources of truth; planned
-capabilities are called out explicitly rather than described as if they exist.
+Lean, spec-driven documentation for `nextjs-boilerplate` (Next.js 16 App Router frontend).
+Companion backend repository: `fiber-boilerplate` (Go Fiber v3).
 
-This is the frontend (`nextjs-boilerplate`) repository. The companion backend
-is `fiber-boilerplate` (Go Fiber); its contract is linked from the
-[API](api/overview.md) and [Architecture](architecture/overview.md) docs.
+## Reference Docs (Source of Truth)
 
-## Current sources of truth
+- [Architecture](architecture.md) — App Router structure, layers, dependency direction, data flow.
+- [ADRs](adr/README.md) — Architecture decision records.
+- [API Contract](api.md) — Backend endpoints, Axios clients, response envelope, auth error codes, TanStack Query.
+- [Security](security.md) — Trust boundary, in-memory token model, HttpOnly refresh cookie, secrets rules, security gates.
+- [Conventions](conventions.md) — TypeScript/React/Tailwind/shadcn standards, Zod validation, error handling, Vitest testing, verification commands.
 
-- [Architecture](architecture/overview.md) - System design, folder structure, data flow, ADRs.
-- [API](api/overview.md) - Backend contract, Axios clients, query config.
-- [Authentication API & Errors](api/authentication.md) - Endpoints, envelope, error codes.
-- [Security](security/overview.md) - Trust boundaries, authentication, authorization.
-- [Secrets & Security Rules](security/secrets.md) - Env vars, secrets management, rules.
-- [Coding Standards & Naming](conventions/coding.md) - TS, lint, components, imports, styling, naming.
-- [Validation](conventions/validation.md) - Zod schemas and form wiring.
-- [Error Handling & Logging](conventions/error-handling.md) - Error paths, logging rules.
-- [Testing](conventions/testing.md) - Current status and guidance.
-- [Development](development/setup.md) - Setup, commands, environment.
-- [Workflow](development/workflow.md) - Implementation patterns, handoff checklist.
-- [Debugging](development/debugging.md) - Common checks and failure modes.
-- [Features](features/authentication.md) - Implemented feature modules (authentication and user session).
-- [Product](product/overview.md) - Product status, business rules, terminology.
-- [Roadmap](product/roadmap.md) - Planned work and build order.
-- [Database](database/schema.md) - Database notes (managed by the backend service).
-- [Infrastructure](infrastructure/deployment.md) - Environments, deployment, CI/CD.
-- [Observability](infrastructure/observability.md) - Current signals and planned tooling.
-- [Verification harness](development/workflow.md) - `verify:*` commands, risk classification, cross-repo sync.
+## Spec-Driven Development (`docs/specs/`)
 
-## Planned, not yet implemented
+Every non-trivial feature or behavioral change follows the 6-stage SDD workflow inside `docs/specs/<feature-slug>/` (copied from `docs/specs/_template/`):
 
-The following are intentionally not described as implemented:
+1. `01-spec.md` — Problem, scope, acceptance criteria, UI/API contract, security requirements.
+2. `02-clarify.md` — Ambiguities, edge cases, assumptions, and resolved decisions.
+3. `03-plan.md` — Technical design, touched files, security mitigations, verification plan.
+4. `04-tasks.md` — Ordered atomic implementation checklist.
+5. **Code** — Implementation in `src/` and `*.test.ts(x)` matching the plan.
+6. `05-evidence.md` — Verification outputs (`pnpm verify:all`, `pnpm test`), UI/API behavior proof, and security sign-off.
 
-- Server-side auth or API routes (`src/app/api/**`) - none exist; route protection is client-side.
-- Middleware-enforced access control - `middleware.ts` is a pass-through.
-- Test suite - no test script is configured yet.
-- Observability tooling - not configured.
-- Database layer - managed by the Go Fiber backend, not this frontend repo.
+Trivial changes (typos, minor styling tweaks, single-file non-security bug fixes) may fast-track directly to **Code + Evidence** in the handoff summary.
 
-When a planned capability is shipped, promote only its durable decisions into
-the current sources of truth.
+### Implemented Specs
+- [Authentication & Session Management](specs/auth/01-spec.md) — **Verified** (login, register, refresh, logout, forgot/reset password, email verification, active sessions, delete account, Google OAuth).

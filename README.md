@@ -23,14 +23,16 @@ pnpm dev
 ```bash
 pnpm lint
 pnpm type-check
+pnpm test
 pnpm docs:check
 pnpm build
-
-pnpm verify:all   
+pnpm verify:all
 ```
 
 ## Documentation
 
-- [Documentation index](docs/README.md) - Architecture, API, security, conventions, development, and more.
+- [Documentation index](docs/README.md) — Architecture, API, security, conventions, and SDD workflow (`docs/specs/`).
+- [Security architecture](docs/security.md) — Trust boundaries, token/cookie rules, and mandatory security gates.
+- Cross-repo contract with the backend: see [API contract](docs/api.md).
 - A pre-commit hook runs `pnpm verify:fast` (lint + type-check + docs:check) automatically on commit.
 - GitHub Actions CI runs lint, type-check, docs, build, and risk classification on every push/PR.
